@@ -28,4 +28,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/master-items/view/{kode}', [MasterItemsController::class, 'singleView'])->name('master-items.view');
     Route::delete('/master-items/{id}', [MasterItemsController::class, 'delete'])->name('master-items.delete');
     Route::get('/master-items/update-random-data', [MasterItemsController::class, 'updateRandomData'])->name('master-items.random');
+    Route::get('/master-items/pdf/{jenis}', [MasterItemsController::class, 'downloadPdf'])->name('master-items.pdf');
+    Route::get('/master-items/excel', [MasterItemsController::class, 'downloadExcel'])->name('master-items.excel');
 });
