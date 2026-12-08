@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MasterItem extends Model
 {
-    use HasFactory;
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
+    protected $table = 'master_items';
+    protected $filelabel = ['kode', 'nama', 'harga_beli', 'laba', 'supplier', 'jenis'];
+    protected $casts = ['harga_beli' => 'integer','laba' => 'integer'];
 }

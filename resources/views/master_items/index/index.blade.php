@@ -2,11 +2,16 @@
 
 @section('content')
 <div class="container">
+    @if(session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="form-group mb-2">
-                <a href="{{url('master-items/form/new')}}" class="btn btn-secondary">+ Master Items Baru</a>
+                <a href="{{ url('master-items/form/new') }}" class="btn btn-secondary">+ Master Items Baru</a>
             </div>
+
             <div class="card">
                 <div class="card-header">Daftar Master Items</div>
 
@@ -19,6 +24,7 @@
     </div>
 </div>
 @endsection
+
 @section('js')
-@include('master_items.index.js')
+    @include('master_items.index.js')
 @endsection
